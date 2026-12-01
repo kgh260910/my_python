@@ -1,8 +1,6 @@
 import os
-
 import cv2
 from ultralytics import YOLO
-
 
 def discover_images(photo_dir):
     """사진 폴더에서 이미지 파일 이름을 찾아 정렬해 돌려줍니다."""
@@ -16,7 +14,6 @@ def discover_images(photo_dir):
     )
     return photo_names
 
-
 def create_run_dir(results_root):
     """이전 결과를 덮어쓰지 않도록 새 실행 폴더를 만듭니다."""
     run_number = 1
@@ -26,7 +23,6 @@ def create_run_dir(results_root):
     run_dir = os.path.join(results_root, f"run_{run_number:02d}")
     os.makedirs(run_dir)
     return run_dir
-
 
 def process_one_photo(photo_number, photo_name, photo_path, models, run_dir):
     """사진 한 장을 두 모델에 적용하고 모델별 결과 그림을 저장합니다."""
@@ -50,7 +46,6 @@ def process_one_photo(photo_number, photo_name, photo_path, models, run_dir):
 
     print()
     return found
-
 
 def main():
     """스크립트 폴더의 사진을 반복 처리하고 탐지 사진 수를 요약합니다."""
@@ -101,7 +96,6 @@ def main():
         f"내 모델 {found['mine']}/{total_photos}장",
     )
     print("결과 폴더:", run_dir)
-
 
 if __name__ == "__main__":
     main()
