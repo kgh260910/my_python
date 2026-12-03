@@ -2,9 +2,9 @@ import csv
 import time
 import cv2
 from ultralytics import YOLO
-
-URL = "http://192.168.1.46/stream"
-model = YOLO("yolo26n-pose.pt")
+# 기기ip:포트번호를 URL에 적습니다.
+URL = "http://192.168.0.151:8080/video"  # 안드로이드앱에서 사용하기위해
+model = YOLO("yolo26n-pose.pt")          # stream을 video로 변경했습니다.
 
 def save_event(raised):
     with open("events.csv", "a", newline="", encoding="utf-8-sig") as f:
