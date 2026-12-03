@@ -1,27 +1,26 @@
 import network, socket, time, jpeg, machine
 from camera import Camera, FrameSize, PixelFormat
 
-machine.freq(240000000)                         # 보드 두뇌(CPU) 속도를 가장 빠른 240MHz 로 맞춘다
+machine.freq(240000000)   # 보드 두뇌(CPU) 속도를 가장 빠른 240MHz 로 맞춘다
 
-SSID = "DW501"                   # 교실 와이파이 이름이 이미 들어 있다. 다른 와이파이면 바꾼다
-PASSWORD = "dw501dw501"                    # 교실 와이파이 비밀번호가 이미 들어 있다
+SSID = "DW501"           # 교실 와이파이 이름이 이미 들어 있다. 다른 와이파이면 바꾼다
+PASSWORD = "dw501dw501"    # 교실 와이파이 비밀번호가 이미 들어 있다
 
-SIZE = FrameSize.QVGA                           # 크기: QQVGA < QVGA < VGA < XGA (XGA 는 OV2640 만, 느림)
-QUALITY = 60                                    # 화질 0~100 (높을수록 선명하고 느림, 95 까지)
+SIZE = FrameSize.QVGA           # 크기: QQVGA < QVGA < VGA < XGA (XGA 는 OV2640 만, 느림)
+QUALITY = 60                    # 화질 0~100 (높을수록 선명하고 느림, 95 까지)
 
-wlan = network.WLAN(network.STA_IF)
-wlan.active(False)                              # 앞 실행에서 남은 접속 시도를 지우려고
-time.sleep_ms(1000)                             # 껐다가 1초 쉬고
-wlan.active(True)                               # 다시 켠다
+wlan = network.WLAN(network.STA_IF) # wlan = 무선 local area network
+wlan.active(False)              # 앞 실행에서 남은 접속 시도를 지우려고
+time.sleep_ms(1000)             # 껐다가 1초 쉬고
+wlan.active(True)               # 다시 켠다
 wlan.connect(SSID, PASSWORD)
 while not wlan.isconnected():
     time.sleep_ms(300)
 ip = wlan.ifconfig()[0]
 
-
 def open_camera(pixel_format, frame_size, xclk_mhz):
     # xclk_freq : 카메라 박자(MHz). 색 데이터는 10 으로 느리게
-    for _ in range(3):                          # 카메라가 가끔 한 번에 안 켜져서 3번까지 다시 해 본다
+    for _ in range(3):   # 카메라가 가끔 한 번에 안 켜져서 3번까지 다시 해 본다
         try:
             return Camera(pixel_format=pixel_format, frame_size=frame_size,
                           jpeg_quality=QUALITY, xclk_freq=xclk_mhz * 1000000)
@@ -29,9 +28,8 @@ def open_camera(pixel_format, frame_size, xclk_mhz):
             time.sleep_ms(500)
     raise SystemExit("카메라가 안 켜졌습니다. 보드의 RST 버튼을 누르고 다시 실행하세요")
 
-
 # 1) 일단 작게 켜서 카메라 센서 이름을 알아낸다
-cam = open_camera(PixelFormat.RGB565, FrameSize.QQVGA, 10)
+cam = open_camera(PixelFormat.RGB565, FrameSize.QQVGA, 10) # 10 : 클럭
 SENSOR = cam.sensor_name
 cam.deinit()
 time.sleep_ms(300)
