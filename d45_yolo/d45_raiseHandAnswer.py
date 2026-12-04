@@ -13,15 +13,20 @@ def predict_pose(frame):
 
 
 def is_hand_raised(result):
-    """손목이 어깨보다 위면 True, 사람이 없거나 아니면 False"""
+    """"결과를 받아 -> "양손", "왼손", "오른손", "없음" 중 하나를 돌려준다"""
     if len(result.keypoints.xy) == 0:
-        return False
+        return "없음"
     p = result.keypoints.xy[0]     # 첫 번째 사람의 17점 좌표
     c = result.keypoints.conf[0]   # 점마다 모델이 매긴 신뢰도
     left_up = c[9] > 0.5 and p[9][1] < p[5][1]
     right_up = c[10] > 0.5 and p[10][1] < p[6][1]
-    return bool(left_up or right_up)
-
+    if left_up and right_up:
+        return "양손"
+    if left_up:
+        return "왼손"
+    if right_up:
+        return "오른손"
+    return "없음"
 
 def save_event(raised):
     """시각·카메라·판정을 events.csv 에 한 줄 추가한다"""
