@@ -6,7 +6,7 @@ import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions
 from mediapipe.tasks.python import vision
 
-URL = "http://192.168.0.191/stream"
+URL = "http://192.168.0.151:8080/video"
 options = vision.HandLandmarkerOptions(
     base_options=BaseOptions(model_asset_path="hand_landmarker.task"),
     num_hands=1,
@@ -84,6 +84,5 @@ def main():
             break
     cap.release()
     cv2.destroyAllWindows()
-
 
 main()
