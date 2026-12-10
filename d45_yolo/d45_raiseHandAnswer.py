@@ -30,7 +30,7 @@ def is_hand_raised(result):
 
 def save_event(raised):
     """시각·카메라·판정을 events.csv 에 한 줄 추가한다"""
-    with open("events.csv", "a", newline="", encoding="utf-8-sig") as f:
+    with open("../d46_mediapipe/events.csv", "a", newline="", encoding="utf-8-sig") as f:
         csv.writer(f).writerow([time.strftime("%H:%M:%S"), "cam1", raised])
 
 

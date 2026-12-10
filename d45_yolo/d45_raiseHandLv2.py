@@ -33,7 +33,7 @@ def show(result):
 
 
 def save_event(raised):
-    with open("events.csv", "a", newline="", encoding="utf-8-sig") as f:
+    with open("../d46_mediapipe/events.csv", "a", newline="", encoding="utf-8-sig") as f:
         csv.writer(f).writerow([time.strftime("%H:%M:%S"), "cam1", raised])
 
 
